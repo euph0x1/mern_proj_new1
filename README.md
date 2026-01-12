@@ -104,7 +104,7 @@ npm start
 ## Project Structure
 
 ```
-r_fac_wrkl/
+mern_proj_new1/
 ├── server/
 │   ├── index.js          # Express server setup
 │   ├── models/           # MongoDB models

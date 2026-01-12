@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+require('dotenv').config(); 
 const facultyRoutes = require('./routes/facultyRoutes');
 const timetableRoutes = require('./routes/timetableRoutes');
 
@@ -12,7 +13,8 @@ app.use(cors());
 app.use(express.json());
 
 // MongoDB local connection
-const MONGODB_URI = 'mongodb://localhost:27017/faculty_workload';
+
+const MONGODB_URI = process.env.MONGO_URI;
 
 mongoose.connect(MONGODB_URI, {
   useNewUrlParser: true,
@@ -23,7 +25,7 @@ mongoose.connect(MONGODB_URI, {
 })
 .catch((error) => {
   console.error('MongoDB connection error:', error);
-  console.log('Make sure MongoDB is running on your local machine');
+  
 });
 
 // Routes
